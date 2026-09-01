@@ -6,6 +6,7 @@
 
 # OS / editor
 .DS_Store
+.stfolder/
 Thumbs.db
 *.swp
 *.swo

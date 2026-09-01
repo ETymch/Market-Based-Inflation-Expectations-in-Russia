@@ -9,6 +9,34 @@
 3. **R, шаг 4** — сбор месячной таблицы для байесовской модели: новостной индекс и ожидания домохозяйств (данные Банка России) + агрегированные ожидания рынка.
 4. **Julia** — байесовская модель заякоренности ожиданий (Pluto-ноутбук `model.jl`).
 
+**Репозиторий:** [github.com/ETymch/Market-Based-Inflation-Expectations-in-Russia](https://github.com/ETymch/Market-Based-Inflation-Expectations-in-Russia)
+
+---
+
+## Скачивание данных
+
+Файлы обновляются в ветке `main`. Для дашбордов, скриптов и внешних приложений удобнее брать **raw-URL** (прямая ссылка на файл):
+
+    https://raw.githubusercontent.com/ETymch/Market-Based-Inflation-Expectations-in-Russia/main/<путь>
+
+| Файл | Частота | Скачать |
+|------|---------|---------|
+| `data_output/ie_full.parquet` | день | [raw](https://raw.githubusercontent.com/ETymch/Market-Based-Inflation-Expectations-in-Russia/main/data_output/ie_full.parquet) |
+| `data_output/inflation_expectations.parquet` | день | [raw](https://raw.githubusercontent.com/ETymch/Market-Based-Inflation-Expectations-in-Russia/main/data_output/inflation_expectations.parquet) |
+| `data_input/news_index.parquet` | месяц | [raw](https://raw.githubusercontent.com/ETymch/Market-Based-Inflation-Expectations-in-Russia/main/data_input/news_index.parquet) |
+| `data_input/household_expectations.parquet` | месяц | [raw](https://raw.githubusercontent.com/ETymch/Market-Based-Inflation-Expectations-in-Russia/main/data_input/household_expectations.parquet) |
+| `Julia/ie_turing_model_data.csv` | месяц | [raw](https://raw.githubusercontent.com/ETymch/Market-Based-Inflation-Expectations-in-Russia/main/Julia/ie_turing_model_data.csv) |
+| `Julia/model_anchor_output_mon.csv` | месяц | [raw](https://raw.githubusercontent.com/ETymch/Market-Based-Inflation-Expectations-in-Russia/main/Julia/model_anchor_output_mon.csv) |
+| `Julia/model_anchor_output.parquet` | MCMC | [raw](https://raw.githubusercontent.com/ETymch/Market-Based-Inflation-Expectations-in-Russia/main/Julia/model_anchor_output.parquet) |
+
+Кратко о содержимом:
+
+- **`ie_full.parquet`** — `ie`, `beir`, `lp`, `up` для наборов 52001…52005 (wide: суффиксы `_52001` … `_52005`).
+- **`inflation_expectations.parquet`** — общий фактор `ie` и остатки состояний `state_residuals` (MARSS).
+- **`news_index.parquet`** / **`household_expectations.parquet`** — новостной индекс и ожидания домохозяйств (CBR).
+- **`model_anchor_output_mon.csv`** — якорь `ie_anchor`, горизонт `horizon_H`, отклонение `deviation` (удобно для дашбордов).
+- **`model_anchor_output.parquet`** — полная MCMC-выдача (12 цепей × 2 000 итераций, NUTS).
+
 ---
 
 ## Структура проекта
@@ -76,20 +104,6 @@
 
 ---
 
-## Основные файлы данных
-
-| Файл | Частота | Содержание |
-|------|---------|------------|
-| `data_output/ie_full.parquet` | день | `ie`, `beir`, `lp`, `up` для наборов 52001…52005 (wide: суффиксы `_52001` … `_52005`) |
-| `data_output/inflation_expectations.parquet` | день | общий фактор `ie`, остатки состояний `state_residuals` |
-| `data_input/news_index.parquet` | месяц | новостной индекс CBR (`news_index`, доверительный интервал, MA) |
-| `data_input/household_expectations.parquet` | месяц | наблюдаемая и ожидаемая инфляция домохозяйств (`observed`, `expected`) |
-| `Julia/ie_turing_model_data.csv` | месяц | `ie`, `ni`, `ie_fom` — вход байесовской модели |
-| `Julia/model_anchor_output_mon.csv` | месяц | якорь `ie_anchor`, горизонт `horizon_H`, отклонение `deviation` |
-| `Julia/model_anchor_output.parquet` | MCMC | полная выдача (12 цепей × 2 000 итераций, NUTS); нужен для `plot_6` |
-
----
-
 ## Как запускать
 
 ### Полный пересчёт (из корня проекта)
@@ -136,7 +150,7 @@
 
 ## Что не в git
 
-См. `.gitignore`: сырые CSV MOEX (`data_input/data_daily/`), временные xlsx CBR, служебные файлы RStudio, черновые графики.
+См. `.gitignore`: сырые CSV MOEX (`data_input/data_daily/`), временные xlsx CBR, служебные файлы RStudio (`.Rproj.user/`), Synology (`.stfolder/`), черновые графики.
 
 ---
 
