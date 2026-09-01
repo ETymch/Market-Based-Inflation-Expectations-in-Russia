@@ -1,0 +1,38 @@
+# R / RStudio
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Raw MOEX inputs (regenerate via R/1_refresh_moex.R)
+data_input/data_daily/
+
+# External inputs (refresh locally via R/functions/)
+data_input/consumers_ie/
+data_input/news_index/
+
+# Large MCMC CSV (use model_anchor_output.parquet instead)
+Julia/model_anchor_output.csv
+
+# Julia local / draft artifacts
+Julia/model backup 1.jl
+Julia/model.html
+Julia/model.pdf
+
+# Interactive / draft figures
+figures/plot_anchor.html
+figures/plot_anchor_files/
+
+# Archives
+fonts.zip
+
+# Exploratory plots (not main paper pipeline)
+R/plots/extra/

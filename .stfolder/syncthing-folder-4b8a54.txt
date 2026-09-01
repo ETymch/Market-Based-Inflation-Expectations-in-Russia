@@ -1,0 +1,5 @@
+# This directory is a Syncthing folder marker.
+# Do not delete.
+
+folderID: Inflation_Expectations_RJMF_2026
+created: 2026-07-17T16:39:38+03:00
