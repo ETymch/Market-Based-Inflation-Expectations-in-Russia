@@ -55,6 +55,8 @@ data_pt_4 <-
   ) %>% 
   # сортировка - важно
   arrange(date) %>%
+  # последняя дата - из файла по ожиданиям ФОМ. т.е. без наукаста переменных для последних периодов. На мой взгляд, важное дополнение. 
+  filter(date <= (read_parquet("data_input/household_expectations.parquet") %>% pull(date) %>% max())) %>%
   # Для проверки на пропуски.
   complete(date = seq(min(date), max(date), by = "month"))
 

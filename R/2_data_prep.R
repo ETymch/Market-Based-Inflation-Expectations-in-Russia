@@ -11,7 +11,7 @@ source('R/functions/function_make_ie.R')
 
 ofz_26211 <- ofz_table('data_input/data_daily/26211') %>% filter(date >= ymd('2013-07-26'), date < ymd('2023-01-23'))
 ofz_26215 <- ofz_table('data_input/data_daily/26215') %>% filter(date >= ymd('2014-06-02'), date < ymd('2023-08-10'))
-ofz_26219 <- ofz_table('data_input/data_daily/26219')
+ofz_26219 <- ofz_table('data_input/data_daily/26219') %>% filter(date <= ymd('2026-08-30'))
 ofz_26224 <- ofz_table('data_input/data_daily/26224')
 ofz_26228 <- ofz_table('data_input/data_daily/26228') 
 ofz_26232 <- ofz_table('data_input/data_daily/26232')
