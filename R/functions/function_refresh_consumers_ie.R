@@ -16,8 +16,21 @@ refresh_consumers_ie <- function(){
     'https://www.cbr.ru/analytics/dkp/inflationary_expectations/'
   )
   
-  this_mon <- today() %>% format('%B %Y')
-  last_mon <- today() %m-% months(1) %>% format('%B %Y')
+  months <- c(
+    'Январь', 'Февраль', 'Март', 'Апрель',
+    'Май', 'Июнь', 'Июль', 'Август',
+    'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+  )
+  
+  format_month <- function(date) {
+    paste(months[month(date)], year(date), 'года')
+  }
+  
+  this_mon <- format_month(today())
+  last_mon <- format_month(today() %m-% months(1))
+  
+  #this_mon <- today() %>% format('%B %Y')
+  #last_mon <- today() %m-% months(1) %>% format('%B %Y')
   
   all_links <- 
     tibble(

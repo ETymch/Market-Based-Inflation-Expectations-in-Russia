@@ -40,7 +40,9 @@ download_bond <- function(bond_code, moex_code){
     
     file_name <- file.path(dir_path, paste0("ofz_", bond_code, "_", i, ".csv"))
     
-    GET(link, write_disk(file_name, overwrite = TRUE))
+    GET(link, write_disk(file_name, overwrite = TRUE),
+        config(ssl_verifypeer = 0L)
+        )
     
     size <- file.info(file_name)$size
     

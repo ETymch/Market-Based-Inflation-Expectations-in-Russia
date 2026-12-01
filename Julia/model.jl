@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v0.20.13
+# v1.1.0
 
 using Markdown
 using InteractiveUtils
@@ -138,26 +138,26 @@ StatsPlots = "f3b207a7-027a-5e70-b257-86293d7955fd"
 Turing = "fce5fe82-541a-59a6-adf8-730c64b5f9a0"
 
 [compat]
-AdvancedHMC = "~0.8.2"
-CSV = "~0.10.15"
-DataFrames = "~1.8.1"
-Distributions = "~0.25.122"
+AdvancedHMC = "~0.8.7"
+CSV = "~0.10.17"
+DataFrames = "~1.8.2"
+Distributions = "~0.25.127"
 DynamicHMC = "~3.5.1"
-LaTeXStrings = "~1.4.0"
+LaTeXStrings = "~1.4.1"
 MCMCChains = "~7.5.0"
-Parquet2 = "~0.2.34"
-Plots = "~1.41.1"
+Parquet2 = "~0.2.37"
+Plots = "~1.41.7"
 StatsPlots = "~0.15.8"
-Turing = "~0.41.0"
+Turing = "~0.41.4"
 """
 
 # ╔═╡ 00000000-0000-0000-0000-000000000002
 PLUTO_MANIFEST_TOML_CONTENTS = """
 # This file is machine-generated - editing it directly is not advised
 
-julia_version = "1.11.5"
+julia_version = "1.11.6"
 manifest_format = "2.0"
-project_hash = "fcc229b8ace9b02e56a733efe49ce7d487855b7a"
+project_hash = "3ea559e1751bc16a0eb4f5894c6eefb798aef18c"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]

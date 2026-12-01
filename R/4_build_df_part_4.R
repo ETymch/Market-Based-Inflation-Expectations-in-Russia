@@ -66,5 +66,5 @@ data_pt_4 %>% is.na %>% colSums()
 
 # Сохранение данных для модели в Julia
 
-data_pt_4 %>%
+data_pt_4 %>% 
   write_csv('Julia/ie_turing_model_data.csv')
