@@ -64,6 +64,8 @@ data_pt_4 <-
 
 data_pt_4 %>% is.na %>% colSums()
 
+data_pt_4 %>% tail()
+
 # Сохранение данных для модели в Julia
 
 data_pt_4 %>% 
